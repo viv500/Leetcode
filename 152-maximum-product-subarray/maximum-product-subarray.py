@@ -1,20 +1,15 @@
 class Solution:
-    def maxProduct(self, nums: List[int]) -> int:
-        # variation of kadane's algorithm, but need to worry about negative products
-
-        # can't simply discard negatives like regular kadanes since a negative could help in the future 
-
-        min_prod = nums[0]
-        max_prod = nums[0]
+    def maxProduct(self, nums: list[int]) -> int:
+        max_product = nums[0]
+        min_product = nums[0]
         result = nums[0]
 
         for num in nums[1:]:
             if num < 0:
-                min_prod, max_prod = max_prod, min_prod
+                max_product, min_product = min_product, max_product
 
-            min_prod = min(num, min_prod * num)
-            max_prod = max(num, max_prod * num)
-
-            result = max(result, max_prod)
+            min_product = min(num, num * min_product)
+            max_product = max(num, num * max_product)
+            result = max(result, max_product)
 
         return result
