@@ -1,32 +1,26 @@
 from collections import deque
 class Solution:
-    def shortestPathBinaryMatrix(self, grid: List[List[int]]) -> int:
-        rows, cols = len(grid), len(grid[0])
-        if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1: return -1
-        if grid == [[0]]: return 1
-       
+    def shortestPathBinaryMatrix(self, grid: list[list[int]]) -> int:
+        if not grid or not grid[0] or grid[0][0] == 1: return -1
+
+        n = len(grid)
+        directions = [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1], [-1, 1], [-1, -1]]
+
+        length = 0
         q = deque([(0, 0)])
-        directions = [[0, 1], [0, -1], [-1, 0], [1, 0], [-1, -1], [1, 1], [1, -1], [-1, 1]]
+        grid[0][0] = 1
+
 
         while q:
-            r, c = q.popleft()
+            for _ in range(len(q)):
+                r, c = q.popleft()
+                if (r, c) == (n - 1, n - 1): return length + 1
+                for dr, dc in directions:
+                    nr, nc = dr + r, dc + c
+                    if 0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0:
+                        grid[nr][nc] = 1
+                        q.append((nr, nc))
 
-            for dr, dc in directions:
-                nr, nc = dr + r, dc + c
-                if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 0:
-                    if (nr, nc) == (rows - 1, cols - 1): 
-                        return grid[r][c] + 2
-
-                    # no need to commpare shortest distance since if grid[nr][nc] = 0, then this IS the
-                    # shortest path to this cell (bfs)
-                    
-                    grid[nr][nc] = grid[r][c] + 1
-                    q.append((nr, nc))
+            length += 1
 
         return -1
-
-
-
-
-
-    
