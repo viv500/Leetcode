@@ -1,33 +1,30 @@
 class Solution:
     def calculate(self, s: str) -> int:
         stack = []
+        op = "+"
         num = 0
-        s.strip()
-        prev_op = "+"
 
-        for c in (s + "+"):
-            if c.isdigit():
-                num = num * 10 + int(c)
+        for i,c in enumerate(s):
+            if c.isdigit(): 
+                num = (num * 10) + int(c)
 
-            elif c == " ":
-                continue
-
-            # operands left
-            else:
-                if prev_op == "+":
+            # if see a new op OR last char, apply old op and set old_op = this op
+            if c in "+-*/" or i == len(s) - 1: 
+                if op == "+":
                     stack.append(num)
-                elif prev_op == "-":
+                elif op == "-":
                     stack.append(-num)
-                elif prev_op == "*":
-                    top = stack.pop()
-                    stack.append(top * num)
-                else: # /
-                    top = stack.pop()
-                    stack.append(int(top / num))
+                elif op == "*":
+                    stack.append(num * stack.pop())
+                else:
+                    stack.append(int(stack.pop() / num))
 
-                prev_op = c
                 num = 0
+                op = c
 
         return sum(stack)
+            
+            
+
 
 
