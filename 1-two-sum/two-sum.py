@@ -1,10 +1,7 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-       complements = {}
-       for index, num in enumerate(nums):
-            complement = target - num
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        comp = {}
+        for index, num in enumerate(nums):
+            if target - num in comp: return [index, comp[target - num]]
 
-            if complement in complements:
-                return [index, complements[complement]]
-
-            complements[num] = index
+            comp[num] = index
