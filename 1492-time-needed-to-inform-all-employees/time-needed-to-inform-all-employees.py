@@ -1,20 +1,14 @@
 from collections import defaultdict
 class Solution:
     def numOfMinutes(self, n: int, headID: int, manager: list[int], informTime: list[int]) -> int:
-        graph = defaultdict(list)
-        time = [0] * len(manager)
-        
-        for employee in range(len(manager)):
-            mgr = manager[employee]
+        children = defaultdict(list)
+        for emp, mgr in enumerate(manager):
             if mgr != -1:
-                graph[mgr].append((informTime[mgr], employee))
+                children[mgr].append(emp)
 
-        def dfs(employee):
-            for cost, nei in graph[employee]:
-                time[nei] = (time[employee] + cost)
-                dfs(nei)
-            
-            return
+        def dfs(emp):
+            # time for emp's whole subtree to be informed
+            if informTime[emp] == 0: return 0
+            return informTime[emp] + max((dfs(sub) for sub in children[emp]))
 
-        dfs(headID)
-        return max(time)
+        return dfs(headID)
