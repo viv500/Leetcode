@@ -5,21 +5,18 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+    def kthSmallest(self, root: TreeNode | None, k: int) -> int:
         stack = []
-        current = root
-        while stack or current:
-            while current:
-                stack.append(current)
-                current = current.left
+        cur = root
 
-            current = stack.pop()
+
+        while stack or cur:
+            while cur:
+                stack.append(cur)
+                cur = cur.left
+            
+            node = stack.pop()
             k -= 1
-            if k == 0:
-                return current.val
+            if k == 0: return node.val
 
-            current = current.right
-
-
-        
-    
+            cur = node.right
