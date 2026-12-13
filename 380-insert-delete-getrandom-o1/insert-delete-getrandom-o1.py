@@ -1,30 +1,35 @@
+import random
 class RandomizedSet:
 
     def __init__(self):
-        self.numbers = []
+        self.arr = []
         self.idx = {}
 
     def insert(self, val: int) -> bool:
         if val in self.idx: return False
 
-        self.numbers.append(val)
-        self.idx[val] = len(self.numbers) - 1
+        self.arr.append(val)
+        self.idx[val] = len(self.arr) - 1
 
         return True
 
     def remove(self, val: int) -> bool:
         if val not in self.idx: return False
 
-        i, last = self.idx[val], self.numbers[-1]
-        self.numbers[i] = last
-        self.idx[last] = i
-        self.numbers.pop()
+        last_index = -1
+        remove_index = self.idx[val]
 
+        self.arr[last_index], self.arr[remove_index] = self.arr[remove_index], self.arr[last_index]
+
+        self.idx[self.arr[remove_index]] = remove_index
         del self.idx[val]
+
+        self.arr.pop()
+
         return True
         
     def getRandom(self) -> int:
-        return self.numbers[random.randint(0, len(self.numbers) - 1)]
+        return random.choice(self.arr)
         
 
 
