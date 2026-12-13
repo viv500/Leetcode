@@ -15,7 +15,7 @@ class Solution:
             task_time = tasks[i]
 
             if not ready_server:
-                time = max(time, busy_server[0][0])
+                time = busy_server[0][0]
 
             while busy_server and time >= busy_server[0][0]:
                 _, server_index = heapq.heappop(busy_server)
