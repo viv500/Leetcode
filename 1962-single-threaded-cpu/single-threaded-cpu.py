@@ -1,43 +1,31 @@
+import heapq
+
 class Solution:
-    def getOrder(self, tasks: List[List[int]]) -> List[int]:
+    def getOrder(self, tasks: list[list[int]]) -> list[int]:
+        task_list = []
+        order = []
+        time = 0
 
-        # min heap: stores [processing time, index] -> this ensures smallest time task is selected and ties are broken by smaller index
-        # heap doesnt need info about enque time since it is only added to the heap when its ready to run (enque time met)
-        # sort the tasks by enque time
-        # min heap stores tasks that area ready (time constraint)
+        for index, (start, process) in enumerate(tasks):
+            task_list.append([start, process, index])
 
-        for index, task in enumerate(tasks):
-            task.append(index)
+        task_list.sort()
 
-        # sort by enque time
-        tasks.sort(key = lambda t : t[0])
+        index = 0
+        taskHeap = []
 
-        print(tasks)
+        while index < len(task_list) or taskHeap:
+            # Add all available tasks to the heap
+            while index < len(task_list) and task_list[index][0] <= time:
+                heapq.heappush(taskHeap, (task_list[index][1], task_list[index][2]))
+                index += 1
 
-        output, minheap = [], []
-        # output = minheap = [] IS NOT THE SAME, lists are mutable so they will share mutations
-        # for a = b = 0, a new object will be created for any mutation
+            if taskHeap:
+                process_time, task_index = heapq.heappop(taskHeap)
+                order.append(task_index)
+                time += process_time
+            else:
+                # Jump to the next task's enqueue time
+                time = task_list[index][0]
 
-        i, time = 0, tasks[0][0] # we want to start when the earliest task is ready to start
-
-        # if there are tasks ready to be processed/ not yet ready and are yet to be added to the heap
-        while minheap or i < len(tasks):
-            while i < len(tasks) and time >= tasks[i][0]:
-
-                # taks can be added to heap
-                heapq.heappush(minheap, [tasks[i][1], tasks[i][2]]) # [processing time, index]
-                i += 1
-            
-            # no tasks meet time, fast forward to next earliest time
-            if not minheap: # i.e. if loop started due to i < len(tasks)
-                time = tasks[i][0]
-            else: # tasks are ready to run, pick the smallest one
-                proc_time, index = heapq.heappop(minheap)
-
-                output.append(index)
-                time += proc_time
-
-        return output
-
-
-        
+        return order
