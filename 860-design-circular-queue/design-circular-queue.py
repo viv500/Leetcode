@@ -1,17 +1,17 @@
 class MyCircularQueue:
 
     def __init__(self, k: int):
-        self.read = self.size = 0
-        self.write = -1
+        self.read = self.write = self.size = 0
         self.capacity = k
         self.buffer = [0] * k
 
     def enQueue(self, value: int) -> bool:
         if self.isFull(): return False
 
+        self.buffer[self.write] = value
+
         self.size += 1
         self.write = (self.write + 1) % self.capacity
-        self.buffer[self.write] = value
         return True
 
     def deQueue(self) -> bool:
@@ -23,12 +23,10 @@ class MyCircularQueue:
         return True
 
     def Front(self) -> int:
-        if self.isEmpty(): return -1
-        return self.buffer[self.read]
+        return self.buffer[self.read] if not self.isEmpty() else -1
 
     def Rear(self) -> int:
-        if self.isEmpty(): return -1
-        return self.buffer[self.write]
+        return self.buffer[(self.write - 1) % self.capacity] if not self.isEmpty() else -1
 
     def isEmpty(self) -> bool:
         return self.size == 0
