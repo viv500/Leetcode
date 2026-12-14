@@ -7,8 +7,7 @@ class Solution:
             while stack and t > stack[-1][1]:
                 index, _ = stack.pop()
                 result[index] = i - index
-
-
-            stack.append([i, t])
+            
+            stack.append((i, t))
 
         return result
