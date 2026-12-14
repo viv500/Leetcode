@@ -1,40 +1,34 @@
-# can be implemented using TrieNode object or uding nested dictionaries
 class Trie:
 
     def __init__(self):
         self.trie = {}
-        
-    def insert(self, word: str) -> None:
-        d = self.trie
-        for char in word:
-            if char not in d:
-                d[char] = {}
-            d = d[char]
 
-        # period mapped with period to indicate end of word
-        d['.'] = '.'
-        
+    def insert(self, word: str) -> None:
+        t = self.trie
+        for c in word:
+            if c not in t:
+                t[c] = {}
+            t = t[c]
+
+        t["!"] = word
 
     def search(self, word: str) -> bool:
-        d = self.trie
-        for char in word:
-            if char not in d:
-                return False
-            d = d[char]
-        
-        # needs to end in period
-        return True if '.' in d else False
+        t = self.trie
+        for c in word:
+            if c not in t: return False
+            t = t[c]
+
+        return "!" in t
         
 
     def startsWith(self, prefix: str) -> bool:
-        d = self.trie
-        for char in prefix:
-            if char not in d:
-                return False
-            d = d[char]
+        t = self.trie
+        for c in prefix:
+            if c not in t: return False
+            t = t[c]
 
-        # doesn't need to end in period
         return True
+        
 
 
 # Your Trie object will be instantiated and called as such:
