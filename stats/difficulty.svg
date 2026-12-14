@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="Unique problems by difficulty"><title>Unique problems by difficulty</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#59636e;font-size:12px}
+.t{font-size:15px;font-weight:600;fill:#1f2328}
+.v{fill:#1f2328;font-weight:600}
+.bg{fill:#ffffff;stroke:#d1d9e0}
+.grid{stroke:#d1d9e0}
+.c0{fill:#0969da}.c0s{stroke:#0969da}.c0l{fill:#0969da;opacity:.25}
+.c1{fill:#bf8700}.c1s{stroke:#bf8700;fill:none}
+.easy{fill:#1a7f37}.medium{fill:#bf8700}.hard{fill:#cf222e}
+.w{fill:#ffffff;font-weight:600}
+@media (prefers-color-scheme:dark){
+text{fill:#9198a1}.t,.v{fill:#f0f6fc}.bg{fill:#0d1117;stroke:#3d444d}.grid{stroke:#3d444d}
+.c0{fill:#4493f8}.c0s{stroke:#4493f8}.c0l{fill:#4493f8;opacity:.3}
+.c1{fill:#d29922}.c1s{stroke:#d29922}
+.easy{fill:#3fb950}.medium{fill:#d29922}.hard{fill:#f85149}.w{fill:#0d1117}}
+</style><rect class="bg" x="0.5" y="0.5" width="399" height="149" rx="8"/><text class="t" x="20" y="30">Difficulty mix</text><rect class="easy" x="20.0" y="52" width="112.7" height="30"/><text class="w" x="76.3" y="72" text-anchor="middle">31%</text><rect class="medium" x="132.7" y="52" width="217.6" height="30"/><text class="w" x="241.5" y="72" text-anchor="middle">60%</text><rect class="hard" x="350.3" y="52" width="29.7" height="30"/><rect class="easy" x="20" y="104" width="10" height="10" rx="2"/><text x="36" y="113">Easy <tspan class="v">72</tspan></text><rect class="medium" x="140" y="104" width="10" height="10" rx="2"/><text x="156" y="113">Medium <tspan class="v">139</tspan></text><rect class="hard" x="260" y="104" width="10" height="10" rx="2"/><text x="276" y="113">Hard <tspan class="v">19</tspan></text><text x="20" y="136" font-size="11">Problems with a LeetCode difficulty badge</text></svg>
