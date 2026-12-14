@@ -1,39 +1,24 @@
-from collections import defaultdict
+from collections import defaultdict, deque
+
 class Solution:
-    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
-        leads_to = defaultdict(list)
-        output = []
+    def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+        in_degree = [0] * numCourses
+        graph = defaultdict(list)
 
-        for course, lead_to in prerequisites:
-            leads_to[course].append(lead_to)
+        for a, b in prerequisites:
+            in_degree[a] += 1
+            graph[b].append(a)
 
-        states = [0] * numCourses
-        visited = 2
-        visiting = 1
-        unvisited = 0
+        nodes = deque(c for c in range(numCourses) if in_degree[c] == 0)
+        result = []
 
-        def dfs(course):
-            if states[course] == visited:
-                return True
-            if states[course] == visiting:
-                return False
+        while nodes:
+            node = nodes.popleft()
+            result.append(node)
 
-            states[course] = visiting
+            for nei in graph[node]:
+                in_degree[nei] -= 1
+                if in_degree[nei] == 0:
+                    nodes.append(nei)
 
-            for courses in leads_to[course]:
-                if not dfs(courses):
-                    return False
-
-            states[course] = visited
-            output.append(course)
-            return True
-
-        for course in range(numCourses):
-            if not dfs(course):
-                return []
-
-
-        return output
-
-
-        
+        return result if len(result) == numCourses else []
