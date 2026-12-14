@@ -1,42 +1,6 @@
 # LeetCode & NeetCode Solutions
 
-Accepted solutions to LeetCode and NeetCode problems, synced to this repo automatically as they're submitted. Everything is in Python.
-
-## Repository layout
-
-```
-.
-├── Leetcode/                        LeetCode submissions (synced by LeetSync)
-│   └── <id>-<problem-slug>/
-│       ├── <problem-slug>.py        latest accepted solution
-│       ├── README.md                problem statement
-│       └── Notes.md                 personal notes (some problems)
-├── Data Structures & Algorithms/    NeetCode submissions (synced by NeetCode)
-│   └── <problem-slug>/
-│       └── submission-<n>.py        one file per accepted submission
-├── scripts/generate_stats.py        builds the stats below from git history
-├── stats/                           generated SVG charts (don't edit by hand)
-└── .github/workflows/stats.yml      regenerates the stats on every push
-```
-
-### Where solutions come from
-
-- **`Leetcode/`**: written by the [LeetSync](https://github.com/LeetSync/LeetSync) browser extension. Each accepted LeetCode submission is committed as `Time: … ms (…%) | Memory: … MB (…%) - LeetSync`, overwriting the solution file. Earlier versions stay in git history. The number before each folder name is LeetCode's internal question ID, which doesn't always match the problem number shown on the site.
-- **`Data Structures & Algorithms/`**: written by NeetCode's GitHub sync, which always uses this folder name. Each accepted submission is a new `submission-<n>.py` file, committed as `Add: <slug> - submission-<n>`. NeetCode uses its own names for some problems (for example `two-integer-sum` is LeetCode's *Two Sum*).
-
-### How the stats work
-
-[`scripts/generate_stats.py`](scripts/generate_stats.py) reads the git log and counts every LeetSync and NeetCode submission commit as one accepted submission. NeetCode slugs are mapped to their LeetCode equivalents, so a problem solved on both sites counts once. Each problem gets a pattern from the NeetCode roadmap categories. Difficulty comes from the badge in each LeetCode problem's `README.md`.
-
-A GitHub Action re-runs the script on every push, so the section below stays current. To run it locally:
-
-```sh
-python3 scripts/generate_stats.py
-```
-
-Problems the script can't assign to a pattern are counted as **Other**, and their slugs are printed when the script runs. Add them to the `P` mapping at the top of the script.
-
-## Stats
+Accepted Python solutions, synced automatically on every submission. Stats below update on every push.
 
 <!-- STATS:START -->
 | Unique problems | Accepted submissions | Active days | Longest streak | Best day | Median runtime |
@@ -96,3 +60,12 @@ Most active on **Wednesdays**; busiest hour is **2 pm** (107 submissions).
 
 <sub>Generated from git history by [`scripts/generate_stats.py`](scripts/generate_stats.py) · last submission Dec 13, 2026</sub>
 <!-- STATS:END -->
+
+## About this repo
+
+| Folder | Source | Contents |
+|---|---|---|
+| `Leetcode/` | [LeetSync](https://github.com/LeetSync/LeetSync) | One folder per problem: latest solution + problem statement |
+| `Data Structures & Algorithms/` | NeetCode sync | One folder per problem: every accepted submission |
+
+Stats are generated from git history by [`scripts/generate_stats.py`](scripts/generate_stats.py) and refreshed by a GitHub Action on each push.
